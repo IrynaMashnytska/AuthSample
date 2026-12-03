@@ -43,9 +43,7 @@ namespace WebApp_OpenIDConnect_DotNet
             });
 
             services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-                .AddMicrosoftIdentityWebApp(options => Configuration.Bind("AzureAd", options))
-                .EnableTokenAcquisitionToCallDownstreamApi() // This is needed to exchange the authorization code for an ID Token
-                .AddInMemoryTokenCaches(); 
+                .AddMicrosoftIdentityWebApp(options => Configuration.Bind("AzureAd", options));
 
             services.AddControllersWithViews(options =>
             {
