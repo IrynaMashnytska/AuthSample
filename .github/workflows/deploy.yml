@@ -24,6 +24,19 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
+      - name: Check required settings
+        env:
+          AZURE_WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_CLIENT_ID_WEBAPP: ${{ vars.AZURE_CLIENT_ID_WEBAPP }}
+          WEBAPP_CLIENT_SECRET: ${{ secrets.WEBAPP_CLIENT_SECRET }}
+        run: |
+          missing=0
+          for v in AZURE_WEBAPP_NAME AZURE_RESOURCE_GROUP AZURE_CLIENT_ID_WEBAPP WEBAPP_CLIENT_SECRET; do
+            if [ -z "${!v}" ]; then echo "::error::$v is empty. Variables (AZURE_WEBAPP_NAME, AZURE_RESOURCE_GROUP, AZURE_CLIENT_ID_WEBAPP) go under the Variables tab; WEBAPP_CLIENT_SECRET under Secrets."; missing=1; fi
+          done
+          exit $missing
+
       - name: Deploy infrastructure
         run: |
           az group create --name "${{ vars.AZURE_RESOURCE_GROUP }}" --location "${{ vars.AZURE_LOCATION || 'westeurope' }}"

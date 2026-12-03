@@ -1,3 +1,5 @@
+@minLength(2)
+@maxLength(60)
 @description('Globally unique web app name; the site is served at https://<name>.azurewebsites.net.')
 param webAppName string
 
