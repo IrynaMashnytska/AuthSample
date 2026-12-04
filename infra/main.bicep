@@ -8,7 +8,10 @@ param location string = resourceGroup().location
 @description('App Service plan SKU. F1 is free; use B1 or higher for Always On.')
 param appServiceSku string = 'F1'
 
-@description('Application (client) ID of the Entra app registration created by infra/register-entra-app.ps1.')
+@description('Directory (tenant) ID where the app registration and guest users live. Can differ from the subscription tenant.')
+param entraTenantId string = tenant().tenantId
+
+@description('Application (client) ID of the Entra app registration.')
 param clientId string
 
 @secure()
@@ -47,7 +50,7 @@ resource appSettings 'Microsoft.Web/sites/config@2023-12-01' = {
   name: 'appsettings'
   properties: {
     AzureAd__Instance: environment().authentication.loginEndpoint
-    AzureAd__TenantId: tenant().tenantId
+    AzureAd__TenantId: entraTenantId
     AzureAd__ClientId: clientId
     AzureAd__ClientCredentials__0__SourceType: 'ClientSecret'
     AzureAd__ClientCredentials__0__ClientSecret: clientSecret
