@@ -8,6 +8,13 @@ param location string = resourceGroup().location
 @description('App Service plan SKU. F1 is free; use B1 or higher for Always On.')
 param appServiceSku string = 'F1'
 
+@allowed([
+  'Development'
+  'Production'
+])
+@description('ASP.NET Core environment. Development shows detailed error pages; switch back to Production when done debugging.')
+param aspNetCoreEnvironment string = 'Development'
+
 @description('Directory (tenant) ID where the app registration and guest users live. Can differ from the subscription tenant.')
 param entraTenantId string = tenant().tenantId
 
@@ -49,6 +56,7 @@ resource appSettings 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: site
   name: 'appsettings'
   properties: {
+    ASPNETCORE_ENVIRONMENT: aspNetCoreEnvironment
     AzureAd__Instance: environment().authentication.loginEndpoint
     AzureAd__TenantId: entraTenantId
     AzureAd__ClientId: clientId
